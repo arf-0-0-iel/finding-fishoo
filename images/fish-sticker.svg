@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 50" role="img" aria-labelledby="st">
+  <title id="st">Small white cartoon fish sticker</title>
+  <!-- sticker border: the fish shapes drawn thick in light blue-white -->
+  <g fill="#FFFFFF" stroke="#DDF3F6" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M17 26 L4 11 Q9 26 4 41 Z"/>
+    <ellipse cx="41" cy="26" rx="25" ry="16"/>
+    <path d="M32 12 Q39 1 50 10 Z"/>
+    <path d="M36 39 Q41 48 48 39 Z"/>
+  </g>
+  <!-- the white fish itself -->
+  <g fill="#FFFFFF" stroke="#087E9E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M17 26 L4 11 Q9 26 4 41 Z"/>
+    <ellipse cx="41" cy="26" rx="25" ry="16"/>
+    <path d="M32 12 Q39 1 50 10 Z"/>
+    <path d="M36 39 Q41 48 48 39 Z"/>
+    <path d="M37 25 Q30 27 31 33 Q38 34 41 28 Z" fill="#E8F9F9"/>
+  </g>
+  <circle cx="55" cy="22" r="3.4" fill="#062D4B"/>
+  <circle cx="56.1" cy="20.9" r="1.1" fill="#FFFFFF"/>
+  <ellipse cx="52" cy="30" rx="3.2" ry="2" fill="#FFB7C5" opacity=".85"/>
+  <path d="M61 29 Q58.5 32 55.5 30.5" fill="none" stroke="#062D4B" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,708 @@
+/* =====================================================================
+   FINDING FISHOO - style.css
+   IT 111 Final Project (fictional business)
+   One shared stylesheet linked by all 8 pages.
+
+   TABLE OF CONTENTS
+   1.  Design tokens (colors, fonts, spacing)
+   2.  Base / reset
+   3.  Layout helpers (container, section bands, wave dividers)
+   4.  Announcement bar + header + navigation + logo
+   5.  Buttons
+   6.  Heroes (home hero + page banners)
+   7.  Cards (categories, products, values, steps, events)
+   8.  Page-specific sections (about, care, gallery, order, contact)
+   9.  FAQ (details/summary) + tables + form
+   10. Footer
+   11. Responsive rules (tablet, mobile)
+   12. Accessibility + reduced motion
+   ===================================================================== */
+
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+  --deep-ocean: #062D4B;
+  --ocean: #087E9E;
+  --aqua: #25C9D9;
+  --sea-mist: #E8F9F9;
+  --cream: #F4F0D8;
+  --white: #FFFFFF;
+  --ink: #0B2236;            /* body text on light backgrounds */
+  --ink-soft: #3C5568;       /* secondary text on light backgrounds */
+  --link: #066985;           /* darker ocean blue: passes contrast on white, cream and mist */
+  --coral: #FF7A59;          /* small accent for tags and alerts */
+
+  --font-heading: "Poppins", "Segoe UI", Arial, sans-serif;
+  --font-body: "Open Sans", "Segoe UI", Arial, sans-serif;
+
+  --radius: 20px;
+  --radius-small: 12px;
+  --shadow: 0 10px 30px rgba(6, 45, 75, 0.14);
+  --page-width: 1180px;
+}
+
+
+/* ---------- 2. BASE / RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--white);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: clamp(2.2rem, 5vw + 0.5rem, 4.2rem); }
+h2 { font-size: clamp(1.7rem, 2.6vw + 0.6rem, 2.6rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); }
+ul, ol { padding-left: 1.3em; }
+
+.lead { font-size: 1.2rem; max-width: 62ch; }
+.small-note { font-size: 0.9rem; color: var(--ink-soft); }
+.band-dark .small-note { color: #C4E4EA; }
+
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+.container {
+  width: min(100% - 2.5rem, var(--page-width));
+  margin-inline: auto;
+}
+
+.section { padding: 5rem 0; position: relative; }
+
+/* Alternating light and dark bands */
+.band-light { background: var(--white); }
+.band-mist  { background: var(--sea-mist); }
+.band-cream { background: var(--cream); }
+.band-dark  { background: var(--deep-ocean); color: var(--sea-mist); }
+.band-dark h2, .band-dark h3 { color: var(--white); }
+.band-dark a { color: var(--aqua); }
+.band-aqua  { background: var(--aqua); color: var(--deep-ocean); }
+
+.section-head { max-width: 46rem; margin-bottom: 2.5rem; }
+.section-head.center { margin-inline: auto; text-align: center; }
+.section-head p { color: var(--ink-soft); }
+.band-dark .section-head p { color: #C4E4EA; }
+
+/* Wave divider: put <div class="wave-top"></div> at the top of a section */
+.wave-top {
+  position: absolute; left: 0; right: 0; top: -1px; height: 48px;
+  background: var(--white);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V20C1100 48 1000 48 900 24C800 0 700 0 600 24C500 48 400 48 300 24C200 0 100 4 0 28Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V20C1100 48 1000 48 900 24C800 0 700 0 600 24C500 48 400 48 300 24C200 0 100 4 0 28Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.wave-mist { background: var(--sea-mist); }
+.has-wave { padding-top: 7rem; }
+
+.grid { display: grid; gap: 1.5rem; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-5 { grid-template-columns: repeat(5, 1fr); gap: 1.1rem; }
+.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.split-reverse { grid-template-columns: 1fr 1.1fr; }
+
+.photo-frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.photo-tall { aspect-ratio: 4 / 5; }
+.photo-wide { aspect-ratio: 16 / 10; }
+
+
+/* ---------- 4. ANNOUNCEMENT BAR + HEADER + NAV + LOGO ---------- */
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--cream); color: var(--deep-ocean);
+  padding: 0.6rem 1rem; z-index: 100; font-weight: 600;
+}
+.skip-link:focus { left: 0; }
+
+.site-header {
+  background: var(--deep-ocean);
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid rgba(37, 201, 217, 0.25);
+}
+.nav-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem; padding: 0.7rem 0;
+}
+
+/* Brand = logo + little fish sticker */
+.brand { display: flex; align-items: center; gap: 0.9rem; }
+
+/* Logo: FINDING in plain text, FISHOO is the fish-alphabet artwork */
+.logo { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+.logo-finding {
+  font-family: var(--font-heading); font-weight: 600;
+  font-size: 0.62rem; letter-spacing: 0.55em;
+  color: var(--aqua); margin-bottom: 0.3rem;
+}
+.logo img { height: 44px; width: auto; }
+
+.nav-links {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; gap: 0.2rem; align-items: center;
+}
+.nav-links a {
+  display: block; padding: 0.55rem 0.8rem; border-radius: 999px;
+  font-family: var(--font-heading); font-weight: 500; font-size: 0.9rem;
+  color: var(--sea-mist); text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover { background: rgba(37, 201, 217, 0.18); color: var(--white); }
+.nav-links a[aria-current="page"] { background: var(--aqua); color: var(--deep-ocean); }
+
+/* Mobile menu works with a hidden checkbox - no JavaScript needed */
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.nav-toggle-label {
+  display: none; cursor: pointer; color: var(--cream);
+  font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem;
+  border: 2px solid var(--aqua); border-radius: 999px; padding: 0.4rem 1rem;
+}
+.nav-toggle:focus-visible + .nav-toggle-label { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-heading); font-weight: 600; font-size: 1rem;
+  padding: 0.85rem 1.7rem; border-radius: 999px;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn-primary { background: var(--aqua); color: var(--deep-ocean); box-shadow: 0 8px 20px rgba(37, 201, 217, 0.35); }
+.btn-primary:hover { background: var(--white); }
+.btn-outline { border-color: var(--cream); color: var(--cream); background: transparent; }
+.btn-outline:hover { background: var(--cream); color: var(--deep-ocean); }
+.btn-dark { background: var(--deep-ocean); color: var(--cream); }
+.btn-dark:hover { background: var(--ocean); }
+.btn-small { padding: 0.5rem 1.1rem; font-size: 0.88rem; }
+.button-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.8rem; }
+
+
+/* ---------- 6. HEROES ---------- */
+.hero {
+  position: relative; color: var(--white);
+  background-color: var(--deep-ocean);
+  background-size: cover; background-position: center;
+  overflow: hidden;
+}
+.hero::before {              /* dark overlay so text stays readable */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(6,45,75,0.94) 0%, rgba(6,45,75,0.78) 45%, rgba(8,126,158,0.45) 100%);
+}
+.hero > .container { position: relative; z-index: 2; }
+.hero h1 { color: var(--white); }
+.hero p { color: #DDF3F6; }
+.hero-eyebrow {
+  font-family: var(--font-heading); font-weight: 600;
+  color: var(--aqua); font-size: 1.05rem; margin-bottom: 0.6rem;
+}
+
+/* Home hero: big, tall, with floating fish cards */
+.hero-home {
+  min-height: 84vh; display: flex; align-items: center;
+  background-image: url("images/tank-planted-led.jpg");
+  padding: 5rem 0 7rem;
+}
+.hero-home .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; }
+.hero-home p.lead { color: #DDF3F6; }
+
+.hero-cards { position: relative; min-height: 420px; }
+.hero-card {
+  position: absolute; margin: 0; width: 56%;
+  border-radius: var(--radius); overflow: hidden;
+  border: 4px solid rgba(244, 240, 216, 0.9);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.hero-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.hero-card figcaption {
+  background: var(--cream); color: var(--deep-ocean);
+  font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+}
+.hero-card-a { top: 0; right: 0; transform: rotate(3deg); }
+.hero-card-b { bottom: 0; left: 0; transform: rotate(-4deg); }
+
+
+/* Page banners for the other seven pages */
+.page-hero { padding: 6rem 0 5.5rem; }
+.page-hero .lead { max-width: 48ch; }
+.page-hero h1 { font-size: clamp(2rem, 4vw + 0.5rem, 3.4rem); }
+.hero-about   { background-image: url("images/betta-blue-planted.jpg"); background-position: center 30%; }
+.hero-shop    { background-image: url("images/gallery/colorful-fish-mix.jpg"); }
+.hero-care    { background-image: url("images/plants/amazon-sword.webp"); }
+.hero-gallery { background-image: url("images/gallery/tetra-school.jpg"); }
+.hero-order   { background-image: url("images/angelfish-pair.jpg"); }
+.hero-contact { background-image: url("images/gallery/goldfish-tank.jpg"); background-position: center 35%; }
+
+
+/* ---------- 7. CARDS ---------- */
+.card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 38px rgba(6, 45, 75, 0.22); }
+.card-body { padding: 1.3rem 1.4rem 1.5rem; }
+.card-body p { color: var(--ink-soft); font-size: 0.98rem; margin-bottom: 0.8rem; }
+
+/* Category tiles on the home page */
+.category-tile {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  padding: 1.6rem; border-radius: var(--radius);
+  background: var(--white); text-decoration: none; color: var(--ink);
+  border: 2px solid transparent; box-shadow: var(--shadow);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.category-tile:hover { border-color: var(--aqua); transform: translateY(-4px); }
+.category-tile h3 { margin: 0; color: var(--deep-ocean); }
+.category-tile p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* Category tiles with a photo */
+.category-tile { padding: 0; overflow: hidden; }
+.tile-photo { aspect-ratio: 16 / 9; background: var(--sea-mist); overflow: hidden; }
+.tile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tile-body { padding: 1.1rem 1.4rem 1.4rem; }
+.tile-contain .tile-photo { background: var(--white); }
+.tile-contain .tile-photo img { object-fit: contain; padding: 0.6rem; }
+
+/* Sub-heading inside a shop section */
+.subhead { margin: 3rem 0 1.2rem; color: var(--deep-ocean); font-size: 1.5rem; scroll-margin-top: 10rem; }
+
+/* Product cards */
+.product-card { display: flex; flex-direction: column; }
+.product-card .product-photo { position: relative; overflow: hidden; background: var(--sea-mist); flex-shrink: 0; }
+.ratio-wide { aspect-ratio: 4 / 3; }
+.ratio-square { aspect-ratio: 1 / 1; }
+.product-card .product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.product-card:hover .product-photo img { transform: scale(1.05); }
+/* White-background product photos are shown whole (contain) so nothing is cropped or stretched */
+.product-card.photo-contain .product-photo { background: var(--white); border-bottom: 1px solid #E1F0F2; }
+.product-card.photo-contain .product-photo img { object-fit: contain; padding: 0.7rem; }
+.product-card .card-body { display: flex; flex-direction: column; flex: 1; }
+.product-card .card-body h3 { font-size: 1.12rem; margin-bottom: 0.4rem; }
+.product-card .card-body p { flex: 0 0 auto; }
+.product-card .product-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; padding-top: 0.6rem; border-top: 1px dashed #CFE3E7; }
+.product-card .product-footer .price { margin: 0; }
+.product-card.is-featured { border: 2px solid var(--aqua); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.7rem; }
+.tag-row .tag { margin: 0; }
+.tag {
+  display: inline-block; align-self: flex-start;
+  font-family: var(--font-heading); font-weight: 600; font-size: 0.74rem;
+  background: var(--sea-mist); color: var(--link);
+  border-radius: 999px; padding: 0.2rem 0.75rem; margin-bottom: 0.7rem;
+}
+.tag-stock { background: var(--deep-ocean); color: var(--cream); }
+.tag-new   { background: var(--coral); color: var(--deep-ocean); }
+.price {
+  font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem;
+  color: var(--deep-ocean); margin: 0 0 0.8rem;
+}
+.price small { font-family: var(--font-body); font-weight: 400; font-size: 0.78rem; color: var(--ink-soft); }
+
+/* Value cards (glass look on dark band) */
+.value-card {
+  padding: 1.7rem; border-radius: var(--radius);
+  background: rgba(232, 249, 249, 0.08);
+  border: 1px solid rgba(37, 201, 217, 0.35);
+}
+.value-card h3 { color: var(--aqua); }
+.value-card p { margin: 0; color: #CFE9EE; font-size: 0.98rem; }
+.value-light { background: var(--white); border: 1px solid #CFE9EE; }
+.value-light h3 { color: var(--ocean); }
+.value-light p { color: var(--ink-soft); }
+
+/* Steps (setup guide + ordering) */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative;
+  background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.4rem 1.5rem 1.4rem 5rem;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 1.3rem; top: 1.2rem;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: var(--aqua); color: var(--deep-ocean);
+  font-family: var(--font-heading); font-weight: 700;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+.steps h3 { margin-bottom: 0.3rem; color: var(--deep-ocean); }
+.steps p { margin: 0; color: var(--ink-soft); }
+.steps-row { grid-template-columns: repeat(4, 1fr); }
+.steps-row li { padding: 4.6rem 1.4rem 1.4rem; }
+.steps-row li::before { left: 1.4rem; top: 1.3rem; }
+
+/* Callout boxes */
+.callout {
+  background: var(--cream); color: var(--deep-ocean);
+  border-left: 8px solid var(--aqua); border-radius: var(--radius-small);
+  padding: 1.2rem 1.5rem; margin: 0 0 2rem;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout-warn { border-left-color: var(--coral); }
+.band-dark .callout a { color: var(--link); }
+
+
+/* ---------- 8. PAGE-SPECIFIC SECTIONS ---------- */
+
+/* Shop page: sticky category chips */
+.category-nav {
+  background: var(--white); position: sticky; top: 5.1rem; z-index: 40;
+  box-shadow: 0 4px 14px rgba(6, 45, 75, 0.1);
+}
+.category-nav ul {
+  list-style: none; margin: 0; padding: 0.8rem 0;
+  display: flex; gap: 0.6rem; overflow-x: auto;
+}
+.category-nav a {
+  white-space: nowrap; display: block; padding: 0.45rem 1.1rem; border-radius: 999px;
+  background: var(--sea-mist); color: var(--deep-ocean); text-decoration: none;
+  font-family: var(--font-heading); font-weight: 600; font-size: 0.88rem;
+}
+.category-nav a:hover { background: var(--aqua); }
+.shop-section { scroll-margin-top: 9rem; }
+.shop-section .section-head { margin-bottom: 2rem; }
+
+.name-card {
+  background: var(--deep-ocean); color: var(--sea-mist);
+  border-radius: var(--radius); padding: 2.2rem; box-shadow: var(--shadow);
+}
+.name-card h3 { color: var(--aqua); }
+
+/* Gallery: CSS columns create a masonry-style layout without cropping */
+.gallery-group { margin-bottom: 3.5rem; }
+.masonry { columns: 3 260px; column-gap: 1.2rem; }
+.masonry figure {
+  margin: 0 0 1.2rem; break-inside: avoid;
+  border-radius: var(--radius); overflow: hidden;
+  background: var(--white); box-shadow: var(--shadow);
+}
+.masonry-single { columns: 1; max-width: 640px; }
+.masonry img { width: 100%; height: auto; }   /* height:auto keeps the true proportions */
+.masonry figcaption { padding: 0.7rem 1rem; font-size: 0.9rem; color: var(--ink-soft); }
+.band-dark .masonry figure { background: #0A3A5E; }
+.band-dark .masonry figcaption { color: #C4E4EA; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+.checklist li {
+  background: var(--white); border-radius: var(--radius-small); box-shadow: var(--shadow);
+  padding: 1rem 1.2rem 1rem 3.2rem; position: relative; font-weight: 600; color: var(--deep-ocean);
+}
+.checklist li::before {
+  content: "\2713"; position: absolute; left: 1rem; top: 0.85rem;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--aqua);
+  display: grid; place-items: center; font-weight: 700;
+}
+
+/* Contact cards */
+.info-card { background: var(--deep-ocean); color: var(--sea-mist); border-radius: var(--radius); padding: 2rem; }
+.info-card h2 { font-size: 1.25rem; color: var(--aqua); margin-top: 1.2rem; }
+.info-card h2:first-child { margin-top: 0; }
+.info-card p { margin: 0 0 0.3rem; }
+.info-card a { color: var(--cream); }
+.social-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.social-links a {
+  display: block; padding: 0.45rem 1.1rem; border-radius: 999px;
+  border: 2px solid var(--aqua); text-decoration: none; font-weight: 600; color: var(--aqua);
+}
+.social-links a:hover { background: var(--aqua); color: var(--deep-ocean); }
+
+.sources-list li { margin-bottom: 0.7rem; }
+
+
+/* ---------- 9. FAQ + TABLE + FORM ---------- */
+.faq { display: grid; gap: 0.8rem; max-width: 52rem; }
+details {
+  background: var(--white); border-radius: var(--radius-small);
+  box-shadow: var(--shadow); padding: 0 1.3rem;
+}
+details summary {
+  cursor: pointer; padding: 1.1rem 2rem 1.1rem 0; list-style: none; position: relative;
+  font-family: var(--font-heading); font-weight: 600; color: var(--deep-ocean);
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: "+"; position: absolute; right: 0; top: 0.8rem;
+  font-size: 1.6rem; color: var(--ocean); transition: transform 0.2s;
+}
+details[open] summary::after { content: "\2212"; }
+details p { color: var(--ink-soft); padding-bottom: 0.4rem; }
+
+.hours-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius-small); overflow: hidden; box-shadow: var(--shadow); }
+.hours-table caption { text-align: left; font-family: var(--font-heading); font-weight: 700; padding: 0 0 0.8rem; color: var(--deep-ocean); }
+.hours-table th, .hours-table td { text-align: left; padding: 0.75rem 1.2rem; border-bottom: 1px solid #DCEFF1; }
+.hours-table thead th { background: var(--deep-ocean); color: var(--cream); font-family: var(--font-heading); }
+.hours-table tbody tr:nth-child(even) { background: var(--sea-mist); }
+
+.contact-form { display: grid; gap: 1.1rem; background: var(--white); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+.contact-form label { font-family: var(--font-heading); font-weight: 600; font-size: 0.92rem; color: var(--deep-ocean); display: block; margin-bottom: 0.3rem; }
+.contact-form input, .contact-form textarea {
+  width: 100%; font: inherit; padding: 0.8rem 1rem;
+  border: 2px solid #A9D3DA; border-radius: var(--radius-small); background: var(--sea-mist); color: var(--ink);
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--ocean); background: var(--white); }
+.contact-form textarea { min-height: 9rem; resize: vertical; }
+
+
+/* ---------- 10. FOOTER ---------- */
+.site-footer { background: var(--deep-ocean); color: #CFE9EE; position: relative; padding: 5rem 0 2rem; margin-top: 0; }
+.site-footer .wave-top { background: var(--aqua); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 2.5rem; }
+.site-footer h2 { font-size: 1.05rem; color: var(--aqua); margin-bottom: 0.8rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0.35rem; }
+.site-footer a { color: var(--cream); text-decoration: none; }
+.site-footer a:hover { color: var(--aqua); text-decoration: underline; }
+.site-footer p { font-size: 0.95rem; }
+.footer-bottom {
+  margin-top: 2.5rem; padding-top: 1.3rem;
+  border-top: 1px solid rgba(37, 201, 217, 0.3);
+  font-size: 0.86rem; color: #A9D3DA;
+}
+
+
+/* ---------- 11. RESPONSIVE RULES ---------- */
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .steps-row { grid-template-columns: repeat(2, 1fr); }
+  .split, .split-reverse { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-home .hero-grid { grid-template-columns: 1fr; }
+  .hero-cards { min-height: 340px; max-width: 460px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 4rem 0; }
+  .has-wave { padding-top: 6rem; }
+
+  /* Navigation turns into a drop-down menu */
+  .nav-toggle-label { display: inline-block; }
+  .nav-links {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--deep-ocean); padding: 0.6rem 1.25rem 1.2rem;
+    border-bottom: 3px solid var(--aqua);
+  }
+  .nav-toggle:checked ~ .nav-links { display: flex; }
+  .nav-links a { padding: 0.8rem 1rem; border-radius: var(--radius-small); }
+  .nav-bar { position: static; }
+  .category-nav { top: 5.1rem; }
+  .category-nav ul { gap: 0.4rem; }
+  .category-nav a { padding: 0.4rem 0.85rem; font-size: 0.82rem; }
+  .photo-tall { aspect-ratio: 4 / 3; }   /* tall photos would be huge when stacked */
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .category-nav { top: 4rem; }
+  .grid-2, .grid-3, .grid-4, .grid-5, .steps-row, .fishoo-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-home { min-height: auto; padding: 3.5rem 0 6rem; }
+  .hero-cards { min-height: 300px; }
+  .page-hero { padding: 4rem 0 4rem; }
+  .button-row .btn { width: 100%; text-align: center; }
+  .masonry { columns: 2 140px; column-gap: 0.8rem; }
+  .hours-table th, .hours-table td { padding: 0.6rem 0.7rem; font-size: 0.92rem; }
+  .logo img { height: 34px; }
+}
+
+
+/* ---------- 12. ACCESSIBILITY + REDUCED MOTION ---------- */
+a:focus-visible, .btn:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--coral); outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .btn, .category-tile { transition: none; }
+  .card:hover, .btn:hover, .category-tile:hover { transform: none; }
+}
+
+
+/* =====================================================================
+   REVISION ADDITIONS (bubbles, sticker, shop titles, FISHOO values,
+   credits table, centered inquiry form)
+   ===================================================================== */
+
+/* ---------- Floating bubbles (decorative, behind the header) ---------- */
+.bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.bubbles span {
+  position: absolute; bottom: -70px; left: var(--x, 10%);
+  width: var(--s, 16px); height: var(--s, 16px);
+  opacity: 0;
+  animation: bubble-rise var(--d, 22s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.bubbles span::before {                     /* the visible bubble: sways left and right */
+  content: ""; display: block; width: 100%; height: 100%; border-radius: 50%;
+  border: 1.5px solid rgba(37, 201, 217, 0.6);
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0 11%, rgba(37,201,217,0.16) 46%, rgba(255,255,255,0.05) 72%);
+  animation: bubble-sway var(--sw, 5s) ease-in-out infinite alternate;
+}
+.bubbles span:nth-child(1)  { --x: 5%;  --s: 14px; --d: 24s; --delay: 0s;  --sw: 5s; }
+.bubbles span:nth-child(2)  { --x: 14%; --s: 26px; --d: 30s; --delay: 7s;  --sw: 6.5s; }
+.bubbles span:nth-child(3)  { --x: 24%; --s: 10px; --d: 21s; --delay: 12s; --sw: 4s; }
+.bubbles span:nth-child(4)  { --x: 38%; --s: 18px; --d: 27s; --delay: 3s;  --sw: 5.5s; }
+.bubbles span:nth-child(5)  { --x: 49%; --s: 32px; --d: 34s; --delay: 15s; --sw: 7s; }
+.bubbles span:nth-child(6)  { --x: 60%; --s: 12px; --d: 22s; --delay: 9s;  --sw: 4.5s; }
+.bubbles span:nth-child(7)  { --x: 71%; --s: 22px; --d: 29s; --delay: 1s;  --sw: 6s; }
+.bubbles span:nth-child(8)  { --x: 80%; --s: 9px;  --d: 20s; --delay: 18s; --sw: 3.8s; }
+.bubbles span:nth-child(9)  { --x: 89%; --s: 28px; --d: 32s; --delay: 5s;  --sw: 6.8s; }
+.bubbles span:nth-child(10) { --x: 95%; --s: 16px; --d: 25s; --delay: 11s; --sw: 5.2s; }
+@keyframes bubble-rise {
+  0%   { transform: translateY(0);      opacity: 0; }
+  8%   { opacity: 0.85; }
+  85%  { opacity: 0.7; }
+  100% { transform: translateY(-115vh); opacity: 0; }
+}
+@keyframes bubble-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+
+/* ---------- Little white fish sticker beside the logo ---------- */
+.fish-sticker { position: relative; display: block; width: 54px; flex-shrink: 0; margin-top: 0.7rem; }
+.fish-sticker img {
+  width: 100%; height: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+  animation: sticker-float 5s ease-in-out infinite;
+}
+.fish-sticker i {                          /* tiny bubbles that pop out near its mouth now and then */
+  position: absolute; right: -4px; top: 34%;
+  width: 7px; height: 7px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9); opacity: 0;
+  animation: sticker-bubble 6s ease-out infinite;
+}
+.fish-sticker i:nth-of-type(2) { width: 5px; height: 5px; animation-delay: 0.4s; }
+.fish-sticker i:nth-of-type(3) { width: 4px; height: 4px; animation-delay: 0.8s; }
+@keyframes sticker-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-4px) rotate(3deg); }
+}
+@keyframes sticker-bubble {
+  0%, 55% { opacity: 0; transform: translate(0, 0); }
+  62%     { opacity: 0.95; }
+  100%    { opacity: 0; transform: translate(10px, -26px); }
+}
+
+/* ---------- Shop: big section titles ---------- */
+.shop-title { margin-bottom: 2rem; max-width: 46rem; }
+.shop-eyebrow {
+  display: inline-block; font-family: var(--font-heading); font-weight: 600;
+  font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase;
+  background: var(--aqua); color: var(--deep-ocean); border-radius: 999px; padding: 0.25rem 0.9rem; margin-bottom: 0.8rem;
+}
+.shop-title h2 { font-size: clamp(2.2rem, 4vw + 0.5rem, 3.4rem); margin-bottom: 0.3rem; }
+.shop-title p { font-size: 1.1rem; color: var(--ink-soft); margin: 0; }
+.band-dark .shop-title p { color: #C4E4EA; }
+.subhead { margin: 3rem 0 1.2rem; color: var(--deep-ocean); font-size: 1.5rem; scroll-margin-top: 10rem; }
+.subhead-light { margin-top: 0; color: var(--cream); }
+
+/* ---------- About: story + FISHOO values ---------- */
+.story p { font-size: 1.08rem; }
+.fishoo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.fishoo-card {
+  position: relative; background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 5.4rem 1.6rem 1.7rem; overflow: hidden;
+  border-top: 6px solid var(--aqua);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.fishoo-card:hover { transform: translateY(-6px); box-shadow: 0 16px 38px rgba(6, 45, 75, 0.22); }
+.fishoo-letter {
+  position: absolute; top: 1.1rem; left: 1.5rem;
+  width: 3.6rem; height: 3.6rem; border-radius: 50% 50% 50% 10px;
+  background: var(--deep-ocean); color: var(--aqua);
+  display: grid; place-items: center;
+  font-family: var(--font-heading); font-weight: 700; font-size: 1.9rem;
+}
+.fishoo-card h3 { color: var(--deep-ocean); margin-bottom: 0.4rem; }
+.fishoo-card p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+/* ---------- Gallery credits table ---------- */
+.table-scroll { overflow-x: auto; }
+.credit-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius-small); overflow: hidden; box-shadow: var(--shadow); font-size: 0.95rem; }
+.credit-table thead th { background: var(--deep-ocean); color: var(--cream); font-family: var(--font-heading); text-align: left; padding: 0.8rem 1rem; }
+.credit-table tbody th { text-align: left; font-weight: 600; width: 36%; color: var(--deep-ocean); }
+.credit-table th, .credit-table td { padding: 0.9rem 1rem; vertical-align: top; border-bottom: 1px solid #DCEFF1; }
+.credit-table tbody tr:nth-child(even) { background: var(--sea-mist); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Contact: centered inquiry ---------- */
+.inquiry { max-width: 40rem; }
+.inquiry .contact-form { margin-inline: auto; }
+.contact-form .btn { justify-self: center; min-width: 14rem; }
+.form-result { display: none; text-align: center; }
+.form-result:target { display: block; }
+.social-links span {
+  display: block; padding: 0.45rem 1.1rem; border-radius: 999px;
+  border: 2px dashed var(--aqua); color: var(--aqua); font-weight: 600;
+}
+.info-card h2 { font-size: 1.25rem; color: var(--aqua); margin-top: 1.2rem; }
+.info-card h2:first-child { margin-top: 0; }
+
+/* ---------- Responsive additions ---------- */
+@media (max-width: 1100px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1000px) {
+  .fishoo-grid { grid-template-columns: repeat(2, 1fr); }
+  .fish-sticker { width: 46px; }
+  .grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .fish-sticker { width: 38px; margin-top: 0.5rem; }
+  .brand { gap: 0.5rem; }
+  .logo-finding { font-size: 0.52rem; }
+  .credit-table tbody th { width: auto; }
+  .bubbles span:nth-child(n+8) { display: none; }   /* fewer bubbles on phones */
+}
+@media (max-width: 420px) {
+  .logo img { height: 28px; }
+  .fish-sticker { width: 32px; }
+  .nav-toggle-label { padding: 0.35rem 0.8rem; }
+}
+
+/* ---------- Reduced motion: switch every new animation off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bubbles, .fish-sticker i { display: none; }
+  .fish-sticker img { animation: none; }
+  .product-card:hover .product-photo img { transform: none; }
+  .fishoo-card:hover { transform: none; }
+}
+
+/* Cards placed inside a dark band keep dark text (the band's white heading color must not leak in) */
+.band-dark .card h3, .band-dark .fishoo-card h3 { color: var(--deep-ocean); }
+.band-dark .card .btn-dark { color: var(--cream); }
+.band-dark .card .btn-dark:hover { color: var(--white); }
+
+/* Featured cards get a small ribbon on the photo */
+.product-card.is-featured .product-photo::after {
+  content: "Featured"; position: absolute; top: 0.6rem; left: 0.6rem; z-index: 2;
+  background: var(--aqua); color: var(--deep-ocean);
+  font-family: var(--font-heading); font-weight: 600; font-size: 0.74rem;
+  border-radius: 999px; padding: 0.2rem 0.8rem; box-shadow: 0 2px 6px rgba(6, 45, 75, 0.25);
+}
+
+/* Rows with only two cards: keep the cards centered at normal width */
+.grid-center { display: flex; flex-wrap: wrap; justify-content: center; }
+.grid-center > * { flex: 0 1 calc((100% - 3rem) / 3); min-width: 0; }
+@media (max-width: 1000px) { .grid-center > * { flex-basis: calc((100% - 1.5rem) / 2); } }
+@media (max-width: 640px)  { .grid-center > * { flex-basis: 100%; } }

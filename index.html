@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding Fishoo | A Little World Beneath the Waves</title>
+  <meta name="description" content="Finding Fishoo is a freshwater fish and aquarium supplies shop. Meet fish, explore tanks and learn beginner-friendly fishkeeping.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head><body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Floating bubbles: purely decorative, animated with CSS -->
+  <div class="bubbles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand">
+        <a class="logo" href="index.html" title="Finding Fishoo - home">
+          <span class="logo-finding">FINDING</span>
+          <img src="images/fishoo-lettering-cream.svg" alt="FISHOO" width="700" height="124">
+        </a>
+        <span class="fish-sticker" aria-hidden="true">
+          <img src="images/fish-sticker.svg" alt="" width="76" height="50">
+          <i></i><i></i><i></i>
+        </span>
+      </div>
+      <nav aria-label="Main navigation">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+        <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="fish.html">Fish &amp; Supplies</a></li>
+          <li><a href="care.html">Care &amp; FAQ</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="order.html">How to Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Welcome to Finding Fishoo.</p>
+          <h1 id="hero-title">Your Next Fin-tastic Friend Is Waiting.</h1>
+          <p class="lead">Finding Fishoo is a friendly freshwater fish shop for beginners, hobbyists and experienced fishkeepers. Meet colorful fish, build a healthy tank and learn as you go.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="fish.html">Explore Our Fish</a>
+            <a class="btn btn-outline" href="about.html">Discover Our Story</a>
+          </div>
+        </div>
+        <div class="hero-cards" aria-label="Featured fish">
+          <figure class="hero-card hero-card-a">
+            <img src="images/goldfish-oranda.jpg" alt="Orange and white goldfish swimming among aquarium plants" width="736" height="981">
+            <figcaption>Goldfish</figcaption>
+          </figure>
+          <figure class="hero-card hero-card-b">
+            <img src="images/betta-halfmoon.jpg" alt="Blue and white halfmoon betta fish with its tail fully spread" width="736" height="736">
+            <figcaption>Halfmoon betta</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-mist" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cat-title">Shop by Category</h2>
+          <p>Everything for a happy freshwater aquarium, from the first fish to the final decoration.</p>
+        </div>
+        <div class="grid grid-3">
+          <a class="category-tile " href="fish.html#freshwater-fish">
+            <div class="tile-photo"><img src="images/betta-halfmoon.jpg" alt="Blue and white halfmoon betta fish" width="736" height="736" loading="lazy"></div>
+            <div class="tile-body"><h3>Freshwater Fish</h3><p>Bettas, guppies, goldfish and more.</p></div>
+          </a>
+          <a class="category-tile " href="fish.html#aquarium-tanks">
+            <div class="tile-photo"><img src="images/tank-planted-led.jpg" alt="Lit aquarium tank with plants and fish" width="736" height="708" loading="lazy"></div>
+            <div class="tile-body"><h3>Aquarium Tanks</h3><p>Starter kits and tanks in different sizes.</p></div>
+          </a>
+          <a class="category-tile " href="fish.html#decorations">
+            <div class="tile-photo"><img src="images/hardscape-driftwood.jpg" alt="Aquarium with driftwood and rock decorations" width="735" height="490" loading="lazy"></div>
+            <div class="tile-body"><h3>Decorations</h3><p>Driftwood, rocks, plants and decor sets.</p></div>
+          </a>
+          <a class="category-tile tile-contain" href="fish.html#equipment">
+            <div class="tile-photo"><img src="images/products/water-filter.webp" alt="White aquarium filter in a planted tank" width="480" height="480" loading="lazy"></div>
+            <div class="tile-body"><h3>Aquarium Equipment</h3><p>Filters, pumps, lights and heaters.</p></div>
+          </a>
+          <a class="category-tile tile-contain" href="fish.html#fish-food">
+            <div class="tile-photo"><img src="images/food-flakes.jpg" alt="Tub of tropical and temperate fish flake food" width="447" height="447" loading="lazy"></div>
+            <div class="tile-body"><h3>Fish Food</h3><p>Flakes, pellets and specialty food.</p></div>
+          </a>
+          <a class="category-tile tile-contain" href="fish.html#care-essentials">
+            <div class="tile-photo"><img src="images/products/water-testing-kit.webp" alt="Home water test kit packs, vials and test strips" width="329" height="327" loading="lazy"></div>
+            <div class="tile-body"><h3>Fish Care Essentials</h3><p>Conditioner, test kits and cleaning tools.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-light" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-title">Featured Fish</h2>
+          <p>A few favorites to start your search. Every fish has different needs, so check the care notes first.</p>
+        </div>
+        <div class="grid grid-4">
+          <article class="card product-card">
+            <div class="product-photo ratio-wide"><img src="images/betta-halfmoon.jpg" alt="Blue and white halfmoon betta fish" width="736" height="736" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tag-row"><span class="tag">Freshwater Fish</span><span class="tag tag-stock">In stock</span></div>
+              <h3>Betta Fish</h3>
+              <p>Long, flowing fins. Males live alone because they fight.</p>
+              <div class="product-footer">
+                <p class="price">&#8369;150</p>
+                <a class="btn btn-dark btn-small" href="order.html" aria-label="How to order Betta Fish">How to Order</a>
+              </div>
+            </div>
+          </article>
+          <article class="card product-card">
+            <div class="product-photo ratio-wide"><img src="images/goldfish-oranda.jpg" alt="Orange and white goldfish among plants" width="736" height="981" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tag-row"><span class="tag">Freshwater Fish</span><span class="tag tag-stock">In stock</span></div>
+              <h3>Goldfish</h3>
+              <p>Hardy but messy, and it needs a big, well-filtered tank.</p>
+              <div class="product-footer">
+                <p class="price">&#8369;60</p>
+                <a class="btn btn-dark btn-small" href="order.html" aria-label="How to order Goldfish">How to Order</a>
+              </div>
+            </div>
+          </article>
+          <article class="card product-card">
+            <div class="product-photo ratio-wide"><img src="images/neon-tetra.jpg" alt="Neon tetra with a bright blue and red stripe" width="736" height="544" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tag-row"><span class="tag">Freshwater Fish</span><span class="tag tag-stock">Limited stock</span></div>
+              <h3>Neon Tetra</h3>
+              <p>A peaceful schooling fish. Keep a group of six or more.</p>
+              <div class="product-footer">
+                <p class="price">&#8369;30</p>
+                <a class="btn btn-dark btn-small" href="order.html" aria-label="How to order Neon Tetra">How to Order</a>
+              </div>
+            </div>
+          </article>
+          <article class="card product-card">
+            <div class="product-photo ratio-wide"><img src="images/angelfish-pair.jpg" alt="Pair of pale angelfish with long fins" width="736" height="564" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tag-row"><span class="tag">Freshwater Fish</span><span class="tag tag-stock">Pre-order</span></div>
+              <h3>Angelfish</h3>
+              <p>Tall and graceful. Needs a deep tank and careful tank mates.</p>
+              <div class="product-footer">
+                <p class="price">&#8369;250</p>
+                <a class="btn btn-dark btn-small" href="order.html" aria-label="How to order Angelfish">How to Order</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="button-row"><a class="btn btn-dark" href="fish.html">See All Fish &amp; Supplies</a></div>
+      </div>
+    </section>
+
+    <section class="section band-dark has-wave" aria-labelledby="why-title">
+      <div class="wave-top" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head center">
+          <h2 id="why-title">Why Choose Finding Fishoo</h2>
+          <p>We want every fish to go home to a tank that is ready for it.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="value-card"><h3>Fish Welfare First</h3><p>We only suggest fish your tank can support, and we explain their needs honestly.</p></div>
+          <div class="value-card"><h3>Beginner-Friendly Guidance</h3><p>New to fishkeeping? We explain setup, cycling and feeding in plain language.</p></div>
+          <div class="value-card"><h3>Quality Aquarium Essentials</h3><p>Tanks, filters, food and decor chosen for reliability and value.</p></div>
+          <div class="value-card"><h3>Friendly Customer Assistance</h3><p>Ask us anything. Questions about tank size and compatibility are always welcome.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-cream" aria-labelledby="inspire-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="inspire-title">Aquarium Inspiration</h2>
+          <p>Rocks, wood and plants turn a glass box into a little underwater world.</p>
+        </div>
+        <div class="split">
+          <div class="photo-frame photo-wide"><img src="images/hardscape-driftwood.jpg" alt="Aquarium with driftwood, stacked rocks, sand and a small clay cave" width="735" height="490" loading="lazy"></div>
+          <div class="grid grid-2">
+            <div class="photo-frame photo-tall"><img src="images/gallery/goldfish-tank.jpg" alt="Glass tank with several goldfish and live plants" width="736" height="981" loading="lazy"></div>
+            <div class="photo-frame photo-tall"><img src="images/gallery/tetra-school.jpg" alt="Large school of colorful tetras in front of green plants" width="736" height="414" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="button-row"><a class="btn btn-dark" href="gallery.html">Visit the Gallery</a></div>
+      </div>
+    </section>
+
+    <section class="section band-light" aria-labelledby="beginner-title">
+      <div class="container split">
+        <div>
+          <h2 id="beginner-title">Beginner's Corner</h2>
+          <p class="lead">A healthy aquarium starts before the fish arrive. These three habits help every beginner.</p>
+          <ul>
+            <li><strong>Cycle the tank first.</strong> Beneficial bacteria need weeks to grow and keep the water safe.</li>
+            <li><strong>Feed small amounts.</strong> Uneaten food spoils the water.</li>
+            <li><strong>Do regular partial water changes.</strong> A small change each week keeps waste low.</li>
+          </ul>
+          <div class="button-row"><a class="btn btn-primary" href="care.html">Read the Care &amp; FAQ</a></div>
+        </div>
+        <div class="photo-frame photo-wide"><img src="images/betta-blue-planted.jpg" alt="Blue betta fish swimming in a planted aquarium" width="736" height="981" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section band-mist" aria-labelledby="arrivals-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="arrivals-title">Latest Arrivals</h2>
+          <p>Fresh in the shop this month.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card product-card">
+            <div class="product-photo ratio-wide"><img src="images/betta-pink.jpg" alt="Pink betta fish beside soft pink aquarium plants" width="736" height="1308" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tag-row"><span class="tag">Freshwater Fish</span><span class="tag tag-new">New arrival</span></div>
+              <h3>Pink Betta</h3>
+              <p>A soft pink betta with a calm, graceful swim.</p>
+              <div class="product-footer">
+                <p class="price">&#8369;180</p>
+                <a class="btn btn-dark btn-small" href="order.html" aria-label="How to order Pink Betta">How to Order</a>
+              </div>
+            </div>
+          </article>
+          <article class="card product-card">
+            <div class="product-photo ratio-wide"><img src="images/guppy-closeup.jpg" alt="Guppy with a patterned blue and orange tail" width="736" height="491" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tag-row"><span class="tag">Freshwater Fish</span><span class="tag tag-new">New arrival</span></div>
+              <h3>Fancy Guppy</h3>
+              <p>A close-up favorite with a richly patterned tail.</p>
+              <div class="product-footer">
+                <p class="price">&#8369;45</p>
+                <a class="btn btn-dark btn-small" href="order.html" aria-label="How to order Fancy Guppy">How to Order</a>
+              </div>
+            </div>
+          </article>
+          <article class="card product-card">
+            <div class="product-photo ratio-wide"><img src="images/plants/dwarf-anubias.webp" alt="Small dwarf anubias plant on a rock in an aquarium" width="750" height="500" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tag-row"><span class="tag">Live Plant</span><span class="tag tag-new">New arrival</span></div>
+              <h3>Dwarf Anubias</h3>
+              <p>A hardy little plant that grows on rock and wood.</p>
+              <div class="product-footer">
+                <p class="price">&#8369;120</p>
+                <a class="btn btn-dark btn-small" href="order.html" aria-label="How to order Dwarf Anubias">How to Order</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-aqua" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Ready to Find Your Fishoo?</h2>
+        <p class="lead">Browse the full collection and start planning your tank.</p>
+        <div class="button-row"><a class="btn btn-dark" href="fish.html">Go to Fish &amp; Supplies</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wave-top" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" title="Finding Fishoo - home">
+            <span class="logo-finding">FINDING</span>
+            <img src="images/fishoo-lettering-cream.svg" alt="FISHOO" width="700" height="124">
+          </a>
+          <p><br>A Little World Beneath the Waves.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="fish.html">Fish &amp; Supplies</a></li>
+            <li><a href="care.html">Care &amp; FAQ</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="order.html">How to Order</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Project Information</h2>
+          <p><strong>Project:</strong> IT 111 &ndash; Introduction to Computing<br>
+          <strong>Project Title:</strong> Website Development for Businesses and Organizations<br>
+          <strong>Business Name:</strong> Finding Fishoo<br>
+          <strong>Developer:</strong> Arfiel Rose S. Brina</p>
+          <p><a href="care.html#sources">References</a> &middot; <a href="gallery.html#credits">Image Credits</a></p>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 Finding Fishoo. A school-project business created for IT 111; prices and contact details are samples.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Finding Fishoo</title>
+  <meta name="description" content="Contact Finding Fishoo: address, email, phone, store hours and an inquiry form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head><body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Floating bubbles: purely decorative, animated with CSS -->
+  <div class="bubbles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand">
+        <a class="logo" href="index.html" title="Finding Fishoo - home">
+          <span class="logo-finding">FINDING</span>
+          <img src="images/fishoo-lettering-cream.svg" alt="FISHOO" width="700" height="124">
+        </a>
+        <span class="fish-sticker" aria-hidden="true">
+          <img src="images/fish-sticker.svg" alt="" width="76" height="50">
+          <i></i><i></i><i></i>
+        </span>
+      </div>
+      <nav aria-label="Main navigation">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+        <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="fish.html">Fish &amp; Supplies</a></li>
+          <li><a href="care.html">Care &amp; FAQ</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="order.html">How to Order</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero hero-contact">
+      <div class="container">
+        <p class="hero-eyebrow">Contact</p>
+        <h1>Let's Talk Fish!</h1>
+        <p class="lead">Questions about a fish, a tank or a plan? Send us a message or visit the shop.</p>
+      </div>
+    </section>
+
+    <section class="section band-light" aria-labelledby="details-title">
+      <div class="container split">
+        <div class="info-card">
+          <h2 id="details-title">Visit Us</h2>
+          <p>67 Huss-huss Street, Pitipiwpiw City, Philippines</p>
+          <h2>Email</h2>
+          <p>hello@findingfishoo.example</p>
+          <h2>Phone</h2>
+          <p>0900 000 0000</p>
+        </div>
+        <table class="hours-table">
+          <caption>Store Hours</caption>
+          <thead><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Weekdays (Monday &ndash; Friday)</th><td>9:00 AM &ndash; 7:00 PM</td></tr>
+            <tr><th scope="row">Saturday</th><td>10:00 AM &ndash; 5:00 PM</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section band-mist" id="inquiry" aria-labelledby="form-title">
+      <div class="container inquiry">
+        <div class="section-head center">
+          <h2 id="form-title">Send an Inquiry</h2>
+          <p>Tell us what you are planning. If you are asking about fish, please include your tank size.</p>
+        </div>
+        <p id="form-result" class="form-result callout"><strong>Message not sent.</strong> This website is a static school project with no mail system, so nothing was sent or saved. Please use the contact details above to reach the shop.</p>
+        <form class="contact-form" action="contact.html#form-result" method="get">
+          <div><label for="full-name">Full name</label><input type="text" id="full-name" autocomplete="off" required></div>
+          <div><label for="email">Email address</label><input type="email" id="email" autocomplete="off" required></div>
+          <div><label for="subject">Subject</label><input type="text" id="subject" required></div>
+          <div><label for="message">Message</label><textarea id="message" required></textarea></div>
+          <button class="btn btn-dark" type="submit">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section band-dark has-wave" aria-labelledby="social-title">
+      <div class="wave-top wave-mist" aria-hidden="true"></div>
+      <div class="container split">
+        <div>
+          <h2 id="social-title">Social Media</h2>
+          <p>Our social pages are coming soon.</p>
+          <ul class="social-links">
+            <li><span>Facebook</span></li>
+            <li><span>Instagram</span></li>
+            <li><span>TikTok</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Location and Store Information</h2>
+          <p>Finding Fishoo is a small, friendly space with a display area for tanks and a counter for questions. Pickups are handled at the front counter during store hours.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-aqua">
+      <div class="container">
+        <h2>Thanks for visiting Finding Fishoo!</h2>
+        <p class="lead">We hope you find a fish, a tank and a little world of your own.</p>
+        <div class="button-row"><a class="btn btn-dark" href="index.html">Back to Home</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wave-top" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" title="Finding Fishoo - home">
+            <span class="logo-finding">FINDING</span>
+            <img src="images/fishoo-lettering-cream.svg" alt="FISHOO" width="700" height="124">
+          </a>
+          <p><br>A Little World Beneath the Waves.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="fish.html">Fish &amp; Supplies</a></li>
+            <li><a href="care.html">Care &amp; FAQ</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="order.html">How to Order</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Project Information</h2>
+          <p><strong>Project:</strong> IT 111 &ndash; Introduction to Computing<br>
+          <strong>Project Title:</strong> Website Development for Businesses and Organizations<br>
+          <strong>Business Name:</strong> Finding Fishoo<br>
+          <strong>Developer:</strong> Arfiel Rose S. Brina</p>
+          <p><a href="care.html#sources">References</a> &middot; <a href="gallery.html#credits">Image Credits</a></p>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 Finding Fishoo. A school-project business created for IT 111; prices and contact details are samples.</p>
+    </div>
+  </footer>
+</body>
+</html>
