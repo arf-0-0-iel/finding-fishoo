@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Finding Fishoo</title>
+  <meta name="description" content="A visual gallery of freshwater fish, aquarium setups, decorations and aquatic plants from Finding Fishoo, with image credits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head><body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Floating bubbles: purely decorative, animated with CSS -->
+  <div class="bubbles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand">
+        <a class="logo" href="index.html" title="Finding Fishoo - home">
+          <span class="logo-finding">FINDING</span>
+          <img src="images/fishoo-lettering-cream.svg" alt="FISHOO" width="700" height="124">
+        </a>
+        <span class="fish-sticker" aria-hidden="true">
+          <img src="images/fish-sticker.svg" alt="" width="76" height="50">
+          <i></i><i></i><i></i>
+        </span>
+      </div>
+      <nav aria-label="Main navigation">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+        <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="fish.html">Fish &amp; Supplies</a></li>
+          <li><a href="care.html">Care &amp; FAQ</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="order.html">How to Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero hero-gallery">
+      <div class="container">
+        <p class="hero-eyebrow">Gallery</p>
+        <h1>Explore Our Little Underwater World.</h1>
+        <p class="lead">Fish, tanks, plants and scenery that inspire us.</p>
+      </div>
+    </section>
+
+    <section class="section band-light">
+      <div class="container">
+        <div class="gallery-group" id="fish-collection">
+          <h2>Freshwater Fish Collection</h2>
+          <div class="masonry">
+          <figure><img src="images/betta-halfmoon.jpg" alt="Blue and white halfmoon betta with fully spread tail" width="736" height="736" loading="lazy"><figcaption>Halfmoon betta</figcaption></figure>
+          <figure><img src="images/goldfish-oranda.jpg" alt="Orange and white goldfish among plants" width="736" height="981" loading="lazy"><figcaption>Goldfish</figcaption></figure>
+          <figure><img src="images/angelfish-pair.jpg" alt="Pair of pale angelfish with long fins" width="736" height="564" loading="lazy"><figcaption>Angelfish</figcaption></figure>
+          <figure><img src="images/betta-pink.jpg" alt="Pink betta fish beside pink plants" width="736" height="1308" loading="lazy"><figcaption>Pink betta</figcaption></figure>
+          <figure><img src="images/neon-tetra.jpg" alt="Neon tetra close-up" width="736" height="544" loading="lazy"><figcaption>Neon tetra</figcaption></figure>
+          <figure><img src="images/gallery/discus-group.jpg" alt="Group of discus fish in bright colors" width="736" height="981" loading="lazy"><figcaption>Discus</figcaption></figure>
+          <figure><img src="images/guppy-closeup.jpg" alt="Guppy with a patterned tail" width="736" height="491" loading="lazy"><figcaption>Guppy</figcaption></figure>
+          <figure><img src="images/goldfish-single.jpg" alt="Single orange goldfish in a glass tank with plants" width="736" height="736" loading="lazy"><figcaption>A single goldfish</figcaption></figure>
+          <figure><img src="images/fancy-fish-blue.jpg" alt="Blue and white fish with long flowing fins" width="736" height="981" loading="lazy"><figcaption>Fancy long-finned fish</figcaption></figure>
+          <figure><img src="images/mollies-mixed.jpg" alt="Orange and black mollies together" width="736" height="981" loading="lazy"><figcaption>Mollies</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="gallery-group" id="setups">
+          <h2>Beautiful Aquarium Setups</h2>
+          <div class="masonry">
+          <figure><img src="images/tank-planted-led.jpg" alt="Planted aquarium lit with LED lights" width="736" height="708" loading="lazy"><figcaption>A planted tank with LED lighting</figcaption></figure>
+          <figure><img src="images/gallery/goldfish-tank.jpg" alt="Goldfish in a tall glass tank with plants" width="736" height="981" loading="lazy"><figcaption>Goldfish tank with live plants</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-dark has-wave">
+      <div class="wave-top" aria-hidden="true"></div>
+      <div class="container">
+        <div class="gallery-group" id="decorations">
+          <h2>Aquarium Decorations</h2>
+          <div class="masonry masonry-single">
+          <figure><img src="images/hardscape-driftwood.jpg" alt="Aquarium scene with driftwood, rocks, sand and a clay cave" width="735" height="490" loading="lazy"><figcaption>Driftwood and stacked rocks create caves and shade.</figcaption></figure>
+          </div>
+        </div>
+        <div class="gallery-group" id="plants">
+          <h2>Aquatic Plants and Aquascaping</h2>
+          <div class="masonry">
+          <figure><img src="images/plants/amazon-sword.webp" alt="Amazon sword plant in a tank" width="750" height="500" loading="lazy"><figcaption>Amazon sword</figcaption></figure>
+          <figure><img src="images/plants/dwarf-anubias.webp" alt="Dwarf anubias on a rock" width="750" height="500" loading="lazy"><figcaption>Dwarf anubias</figcaption></figure>
+          <figure><img src="images/plants/moneywort.webp" alt="Moneywort stems" width="750" height="500" loading="lazy"><figcaption>Moneywort</figcaption></figure>
+          <figure><img src="images/plants/umbrella-hair-grass.webp" alt="Hair grass carpet" width="750" height="500" loading="lazy"><figcaption>Umbrella hair grass</figcaption></figure>
+          <figure><img src="images/plants/parrots-feather.jpg" alt="Parrot's feather plant" width="554" height="554" loading="lazy"><figcaption>Parrot's feather</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-mist">
+      <div class="container">
+        <div class="gallery-group" id="inspirations">
+          <h2>Tank Inspirations</h2>
+          <div class="masonry">
+          <figure><img src="images/gallery/tetra-school.jpg" alt="Large school of tetras in front of green plants" width="736" height="414" loading="lazy"><figcaption>A school of tetras</figcaption></figure>
+          <figure><img src="images/gallery/colorful-fish-mix.jpg" alt="Mixed colorful fish in a planted tank" width="736" height="460" loading="lazy"><figcaption>A busy community tank</figcaption></figure>
+          <figure><img src="images/guppies-school.jpg" alt="School of colorful guppies swimming among green plants" width="736" height="414" loading="lazy"><figcaption>A school of guppies</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-light" id="credits" aria-labelledby="credits-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="credits-title">Image Credits</h2>
+          <p>The photographs on this site were not taken by the developer. They are used for a non-commercial school project, and each remains the property of its owner. Written references are listed on the <a href="care.html#sources">Care &amp; FAQ page</a>.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="credit-table">
+            <caption class="visually-hidden">Image credits for photographs and artwork used on this website</caption>
+            <thead><tr><th scope="col">Images</th><th scope="col">Credit information</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Guppy school photo (Gallery, Tank Inspirations)</th><td>The credit printed on the image reads "Photo by Chris Lukhaup" and "Breeder: Ran Epstein / Colors". Saved from Pinterest; the original page was not identified.</td></tr>
+              <tr><th scope="row">Most fish and aquarium photographs (bettas, goldfish, angelfish, neon tetra, discus, mollies, tank photos and decor)</th><td>Saved by the developer, mostly from Pinterest. The photographers and original owners are not identified on the saved pins.</td></tr>
+              <tr><th scope="row">Live aquatic plant photographs (Amazon sword, dwarf anubias, moneywort, umbrella hair grass, parrot's feather)</th><td>Associated with the TreeHugger <a href="https://www.treehugger.com/live-aquarium-plants-5113720">article about live aquarium plants</a>. Individual photographer credits, where given, are in that article.</td></tr>
+              <tr><th scope="row">Product photographs on Fish &amp; Supplies</th><td>Online product-listing photographs used to illustrate the sample products. Brand names visible on the packaging include Hygger (heater), Aqueon (water conditioner), Zoo Med (Betta Banquet feeding blocks), CrystalClear (koi pellets) and Aquarian (fish flakes). Trademarks belong to their owners and are shown for illustration, not endorsement. The photographers and original listing pages are not identified.</td></tr>
+              <tr><th scope="row">FISHOO lettering</th><td>Fish-shaped letters inspired by a fish alphabet sheet that carries the name Pornpimon Tongrueng. The original source page was not identified.</td></tr>
+              <tr><th scope="row">White fish sticker and bubbles</th><td>Original vector artwork created for this project.</td></tr>
+              <tr><th scope="row">Fonts</th><td>Poppins and Open Sans, loaded from Google Fonts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-aqua">
+      <div class="container">
+        <h2>Like what you see?</h2>
+        <div class="button-row"><a class="btn btn-dark" href="fish.html">Shop Fish &amp; Supplies</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wave-top" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" title="Finding Fishoo - home">
+            <span class="logo-finding">FINDING</span>
+            <img src="images/fishoo-lettering-cream.svg" alt="FISHOO" width="700" height="124">
+          </a>
+          <p><br>A Little World Beneath the Waves.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="fish.html">Fish &amp; Supplies</a></li>
+            <li><a href="care.html">Care &amp; FAQ</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="order.html">How to Order</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Project Information</h2>
+          <p><strong>Project:</strong> IT 111 &ndash; Introduction to Computing<br>
+          <strong>Project Title:</strong> Website Development for Businesses and Organizations<br>
+          <strong>Business Name:</strong> Finding Fishoo<br>
+          <strong>Developer:</strong> Arfiel Rose S. Brina</p>
+          <p><a href="care.html#sources">References</a> &middot; <a href="gallery.html#credits">Image Credits</a></p>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 Finding Fishoo. A school-project business created for IT 111; prices and contact details are samples.</p>
+    </div>
+  </footer>
+</body>
+</html>
